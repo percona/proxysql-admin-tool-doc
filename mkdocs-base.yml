@@ -48,7 +48,6 @@ theme:
 # Theme features
 
   features:
-    - search.highlight
     - navigation.top
     - navigation.indexes
     - content.tabs.link
@@ -66,12 +65,14 @@ extra_css:
   - css/mysql.css
   - css/rating.css
   - css/kapa.css
+  - css/algolia.css
 
 extra_javascript:
   - js/promptremover.js
   - js/consent.js
   - js/rating.js
   - js/kapa.js
+  - js/init-algolia.js
 
 markdown_extensions:
   attr_list: {}
@@ -111,9 +112,9 @@ markdown_extensions:
       custom_icons:
         - _resource/.icons
 
+# Site search is Algolia (js/init-algolia.js), so the built-in search
+# plugin is not used
 plugins:
-    search:
-      separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
     git-revision-date: {}
     git-committers:
       enabled: !ENV [CI, false]
@@ -159,6 +160,10 @@ plugins:
 extra:
   version:
     provider: mike
+
+# Pages that exist but aren't listed in the navigation
+not_in_nav: |
+  /search-results.md
 
 nav:
   - Home: index.md
