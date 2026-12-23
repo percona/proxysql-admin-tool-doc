@@ -48,7 +48,6 @@ theme:
 # Theme features
 
   features:
-    - search.highlight
     - navigation.top
     - navigation.indexes
     - content.tabs.link
@@ -66,12 +65,14 @@ extra_css:
   - css/mysql.css
   - css/rating.css
   - css/kapa.css
+  - css/algolia.css
 
 extra_javascript:
   - js/promptremover.js
   - js/consent.js
   - js/rating.js
   - js/kapa.js
+  - js/init-algolia.js
 
 markdown_extensions:
   attr_list: {}
@@ -112,8 +113,6 @@ markdown_extensions:
         - _resource/.icons
 
 plugins:
-    search:
-      separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
     git-revision-date: {}
     git-committers:
       enabled: !ENV [CI, false]
@@ -159,6 +158,9 @@ plugins:
 extra:
   version:
     provider: mike
+
+not_in_nav: |
+  /search-results.md
 
 nav:
   - Home: index.md
